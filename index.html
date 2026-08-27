@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="description" content="SymboLLM-FE: LLM-Accelerated Symbolic Regression for Automated Feature Engineering on Tabular Data" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SymboLLM-FE: LLM-Accelerated Symbolic Regression for Automated Feature Engineering</title>
+    <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <section class="hero">
+      <div class="container">
+        <h1 class="publication-title">
+          SymboLLM-FE:<br />
+          LLM-Accelerated Symbolic Regression for Automated Feature Engineering
+        </h1>
+
+        <div class="publication-authors">
+          <span>Zi-Jian Cheng<sup>1,2</sup></span>
+          <span>Zi-Yi Jia<sup>1,2</sup></span>
+          <span>Zhi Zhou<sup>1,3</sup></span>
+          <span>Yu-Feng Li<sup>1,3</sup></span>
+          <span>Lan-Zhe Guo<sup>1,2†</sup></span>
+        </div>
+
+        <div class="publication-affiliations">
+          <span><sup>1</sup>National Key Laboratory for Novel Software Technology, Nanjing University</span>
+          <span><sup>2</sup>School of Intelligence Science and Technology, Nanjing University</span>
+          <span><sup>3</sup>School of Computer Science, Nanjing University</span>
+          <strong>EMNLP 2026</strong>
+          <span><sup>†</sup>Corresponding author</span>
+        </div>
+
+        <div class="publication-links">
+          <a class="button" href="2026_EMNLP_SymboLLM-FE：LLM Accelerated Symbolic Regression for Automated Feature Engineering.pdf" target="_blank" rel="noreferrer">
+            <span class="button-icon">PDF</span>
+            <span>Paper</span>
+          </a>
+          <a class="button" href="https://github.com/LAMDA-NeSy/SymboLLM-FE" target="_blank" rel="noreferrer">
+            <span class="button-icon">{ }</span>
+            <span>Code</span>
+          </a>
+          <a class="button" href="#BibTeX">
+            <span class="button-icon">@</span>
+            <span>BibTeX</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section teaser-section">
+      <div class="container">
+        <img class="teaser-image" src="assets/teaser.png" alt="Comparison of feature generation mechanisms and interpretability across AutoFE paradigms" />
+        <p class="caption">
+          Traditional AutoFE rely on blind operator stacks, yielding high model scores but poor interpretability. LLM-based AutoFE offer semantic clarity but suffer from costly iterations, hallucinations, and performance instability. SymboLLM-FE synergizes symbolic regression with LLM refinement to achieve both high predictive accuracy and human-interpretable transparency.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container narrow">
+        <h2 class="section-title">Abstract</h2>
+        <div class="content">
+          <p>
+            Tabular data, as a core data format in machine learning, often lacks the discriminative power needed for high-performance modeling due to insufficient feature informativeness. Automated Feature Engineering (AutoFE) overcomes this by automating feature generation and selection, ensuring both model performance and operational efficiency.
+          </p>
+          <p>
+            However, traditional AutoFE often yields features with poor interpretability because they rely on blind mathematical transformations, while large language model (LLM)-based AutoFE faces challenges in requiring costly multi-round iterations to generate high-utility features, compounded by inherent risks of bias and hallucination.
+          </p>
+          <p>
+            In this paper, we combine <strong>symbolic regression</strong> with <strong>LLMs</strong> for feature engineering (<strong>SymboLLM-FE</strong>) to solve these challenges. We extract mathematically expressive formulas strongly correlated with the target via symbolic regression — which enhances model performance — then refine them by LLMs with rich prior knowledge to ensure interpretability. Empirical results on six real-world datasets and four Kaggle competitions demonstrate that SymboLLM-FE outperforms existing AutoFE, addressing the dual challenges of poor interpretability and numerous iterations via a statistical prior-grounded LLM refinement mechanism with only single-digit LLM calls.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container narrow">
+        <h2 class="section-title">1. The AutoFE Dilemma</h2>
+        <div class="content">
+          <p>
+            Existing AutoFE approaches are caught in a dichotomy: traditional methods maximize model performance at the cost of interpretability, while LLM-based methods prioritize semantic clarity but sacrifice efficiency and reliability. A comparative analysis (Table 1 below) reveals critical bottlenecks in both efficiency and feature quality.
+          </p>
+        </div>
+        <div class="key-points">
+          <div class="point">
+            <h3>Traditional AutoFE</h3>
+            <p>Relies on a blind operator stack: features are opaque mathematical compositions with no semantic grounding. Large feature sets (e.g., OpenFE generates 1,436 features) fail to provide actionable insights and generalize poorly.</p>
+          </div>
+          <div class="point">
+            <h3>LLM-based AutoFE</h3>
+            <p>Generates semantically coherent features from task background, but requires extensive iterative trial-and-error with downstream predictors (up to ~50 rounds) and remains susceptible to hallucinations and implicit biases that degrade reliability.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container narrow">
+        <h2 class="section-title">2. SymboLLM-FE Framework</h2>
+        <div class="content">
+          <p>
+            SymboLLM-FE is a two-stage collaborative pipeline. In <strong>Stage 1</strong>, a Spearman correlation-guided expanding-sliding window reduces the subset search space from exponential O(2<sup>n</sup>) to polynomial O(n<sup>2</sup>), and symbolic regression mines explicit, mathematically grounded candidate formulas into a formula repository. In <strong>Stage 2</strong>, the LLM acts as a deterministic feature integrator: grounded in the discovered formulas and their validation scores, it injects domain priors via chain-of-thought reasoning, synthesizing semantically meaningful, executable feature-engineering code that is validated by a downstream predictor through an iterative refinement loop.
+          </p>
+        </div>
+        <img class="main-figure" src="assets/framework.png" alt="Overview of the two-stage SymboLLM-FE framework" />
+        <p class="caption">
+          Stage 1 constructs a formula repository via correlation-guided symbolic regression; Stage 2 refines formulas into interpretable features through a grounded LLM loop with downstream predictor validation.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container narrow">
+        <h2 class="section-title">3. Experimental Results</h2>
+        <div class="content">
+          <p>
+            SymboLLM-FE is evaluated on six real-world datasets (binary / multi-class classification and regression) from OpenML and Kaggle, with four downstream predictors (CatBoost, XGBoost, MLP, TabPFN) against two traditional and five LLM-based AutoFE baselines. It achieves statistically significant improvements over traditional AutoFE (average gain of 1.23%) and approximately 1% higher accuracy than LLM-based AutoFE, with an average +2.5pp score improvement over vanilla TabPFN across four Kaggle competitions.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="results-table">
+            <caption>Table 1: Efficiency and cost comparison across AutoFE. Model Score is the average classification accuracy (downstream TabPFN).</caption>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Generated Features</th>
+                <th>Model Score</th>
+                <th>LLM API Calls</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>AutoFeat</td><td>2</td><td>79.75</td><td>–</td></tr>
+              <tr><td>OpenFE</td><td>1436</td><td>79.53</td><td>–</td></tr>
+              <tr><td>CAAFE</td><td>30</td><td>79.94</td><td>10</td></tr>
+              <tr><td>OcTree</td><td>50</td><td>79.52</td><td>50</td></tr>
+              <tr><td>FEBP</td><td>200</td><td>79.36</td><td>29</td></tr>
+              <tr><td>LLM-FE</td><td>30</td><td>79.59</td><td>35</td></tr>
+              <tr><td>LLM-RANK</td><td>–</td><td>78.86</td><td>7</td></tr>
+              <tr class="ours-row"><td>SymboLLM-FE</td><td>70</td><td>80.02</td><td>4</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap">
+          <table class="results-table">
+            <caption>Table 2: Main results (downstream TabPFN). ↑ higher is better (Accuracy); ↓ lower is better (RMSE). Best in bold, second best underlined.</caption>
+            <thead>
+              <tr>
+                <th rowspan="2">FE Method</th>
+                <th>Credit-g ↑</th>
+                <th>Spaceship ↑</th>
+                <th>Cmc ↑</th>
+                <th>Academic ↑</th>
+                <th>Ailerons ↓</th>
+                <th>Tesla ↓</th>
+              </tr>
+              <tr>
+                <th>Acc.</th>
+                <th>Acc.</th>
+                <th>Acc.</th>
+                <th>Acc.</th>
+                <th>RMSE</th>
+                <th>RMSE</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Baseline</td><td>77.03±0.47</td><td>80.79±1.27</td><td>57.85±0.89</td><td>77.33±0.67</td><td>5.10±0.48</td><td>2.39±0.09</td></tr>
+              <tr><td>AutoFeat</td><td>77.83±1.43</td><td>80.76±1.17</td><td>57.85±0.32</td><td>76.80±0.46</td><td>5.04±0.45</td><td>2.38±0.00</td></tr>
+              <tr><td>OpenFE</td><td>76.50±3.34</td><td>80.30±1.00</td><td>57.85±2.35</td><td>76.42±0.61</td><td>5.26±0.49</td><td>2.18±0.06</td></tr>
+              <tr><td>CAAFE</td><td>78.00±0.71</td><td>80.99±1.00</td><td>57.78±1.28</td><td>77.29±0.56</td><td>5.03±0.46</td><td>2.66±0.09</td></tr>
+              <tr><td>OcTree</td><td>76.50±0.82</td><td>80.79±1.15</td><td>57.85±1.52</td><td>77.33±0.70</td><td>5.09±0.47</td><td>2.43±0.10</td></tr>
+              <tr><td>FEBP</td><td>77.50±0.41</td><td>80.85±1.29</td><td>57.93±0.48</td><td>77.36±0.35</td><td>5.08±0.48</td><td>2.41±0.08</td></tr>
+              <tr><td>LLM-FE</td><td>76.67±0.62</td><td>80.22±0.96</td><td>57.29±2.20</td><td>76.42±0.61</td><td>5.05±0.46</td><td>2.39±0.09</td></tr>
+              <tr><td>LLM-RANK</td><td>77.50±0.82</td><td>80.70±1.15</td><td>57.74±0.85</td><td>77.25±0.19</td><td>5.10±0.48</td><td>5.87±0.19</td></tr>
+              <tr class="ours-row"><td>SymboLLM-FE</td><td>77.00±1.63</td><td>81.27±1.31</td><td>57.97±0.73</td><td>77.89±0.23</td><td>5.02±0.46</td><td>2.16±0.06</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="BibTeX">
+      <div class="container narrow">
+        <h2 class="section-title">BibTeX</h2>
+        <pre><code>@inproceedings{cheng2026symbollm-fe,
+  title     = {SymboLLM-FE: LLM-Accelerated Symbolic Regression
+               for Automated Feature Engineering on Tabular Data},
+  author    = {Cheng, Zi-Jian and Jia, Zi-Yi and Zhou, Zhi
+               and Li, Yu-Feng and Guo, Lan-Zhe},
+  booktitle = {Proceedings of the 2026 Conference on Empirical
+               Methods in Natural Language Processing},
+  year      = {2026}
+}</code></pre>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container narrow">
+        <p>
+          Website template style adapted from the Aligning Progress and Feasibility project page (Nerfies-style academic project pages).
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
