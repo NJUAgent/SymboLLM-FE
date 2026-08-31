@@ -4,7 +4,7 @@ SymboLLM-FE is a two-stage hybrid framework for automated feature engineering (A
 
 This repository provides a minimal, self-contained, reproducible pipeline on the academic student dropout dataset (3-class classification, 4424 rows, 36 features).
 
-| [📄 Paper]([../2026_EMNLP_SymboLLM-FE%EF%BC%9ALLM%20Accelerated%20Symbolic%20Regression%20for%20Automated%20Feature%20Engineering.pdf](https://arxiv.org/abs/2608.28408)) | [🌐 Project Page]([index.html](https://lamda-nesy.github.io/SymboLLM-FE/index.html)) |
+| [📄 Paper](https://arxiv.org/abs/2608.28408) | [🌐 Project Page](https://lamda-nesy.github.io/SymboLLM-FE/index.html) |
 |---|---|
 
 ---
